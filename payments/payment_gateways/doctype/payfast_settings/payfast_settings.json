@@ -137,7 +137,7 @@
 			"fieldname": "validate_remote_itn",
 			"fieldtype": "Check",
 			"label": "Validate ITN With PayFast",
-			"description": "Not yet implemented: this setting has no effect. ITNs are authenticated by their signature only (the source-IP check is advisory). See icff-project/icff_payfast#31.",
+			"description": "Not yet implemented: this setting has no effect. ICFF does not post ITNs back to PayFast for validation; that is icff-project/icff_payfast#31.",
 			"hidden": 1,
 			"read_only": 1
 		},
