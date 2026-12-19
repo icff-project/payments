@@ -65,9 +65,16 @@ def get_api_key():
 	return api_key
 
 
-@frappe.whitelist(allow_guest=True)
+# Guest checkout: buyers pay without a site account.
+@frappe.whitelist(allow_guest=True)  # nosemgrep
 @gateway_required("Razorpay")  # framework#285
-def make_payment(razorpay_payment_id, options, reference_doctype, reference_docname, token):
+def make_payment(
+	razorpay_payment_id: str,
+	options: str | dict,
+	reference_doctype: str,
+	reference_docname: str,
+	token: str,
+):
 	data = {}
 
 	if isinstance(options, str):
@@ -83,5 +90,6 @@ def make_payment(razorpay_payment_id, options, reference_doctype, reference_docn
 	)
 
 	data = frappe.get_doc("Razorpay Settings").create_request(data)
-	frappe.db.commit()
+	# Also reachable over GET, which Frappe does not commit, and the payment must be recorded.
+	frappe.db.commit()  # nosemgrep
 	return data
